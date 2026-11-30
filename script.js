@@ -1143,6 +1143,16 @@ function initMemoTimePortal() {
     }, duration + 250);
   }
 
-  bubbleBtn.addEventListener('click', startMemoIntro);
-  if (labelBtn) labelBtn.addEventListener('click', startMemoIntro);
+  function handleLockedClick(e) {
+    if (e) e.preventDefault();
+    bubbleBtn.classList.remove('is-locked-shake');
+    void bubbleBtn.offsetWidth;
+    bubbleBtn.classList.add('is-locked-shake');
+    if (typeof showToast === 'function') {
+      showToast('CAPI Memo is coming soon!');
+    }
+  }
+
+  bubbleBtn.addEventListener('click', handleLockedClick);
+  if (labelBtn) labelBtn.addEventListener('click', handleLockedClick);
 }

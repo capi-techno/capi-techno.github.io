@@ -270,9 +270,9 @@
        CREATIVE FLOATING BUBBLE: CAPI MEMO TIME PORTAL
        ========================================================================== -->
   <div id="memo-portal-bubble"
-    class="memo-bubble-wrapper fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-[900] flex flex-row-reverse items-center gap-3 select-none">
+    class="memo-bubble-wrapper fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-[900] flex flex-row-reverse items-center gap-2.5 sm:gap-3 select-none">
     <!-- Liquid Glassmorphic Orb -->
-    <button id="memo-portal-btn" type="button" aria-label="Open CAPI Memo Time Portal"
+    <button id="memo-portal-btn" type="button" aria-label="CAPI Memo Coming Soon"
       class="memo-bubble-btn relative w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center cursor-pointer group focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/50">
 
       <!-- Ambient Pulsing Glow Aura -->
@@ -287,29 +287,47 @@
         <!-- Internal Liquid Chrono Core -->
         <div class="memo-bubble-core"></div>
 
-        <!-- Chrono Vortex Time Portal Icon -->
+        <!-- Creative Vault Lock Icon -->
         <div class="memo-bubble-icon relative z-20 flex items-center justify-center">
-          <svg class="w-6 h-6 sm:w-7 sm:h-7 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-45"
-            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3" />
-            <circle cx="12" cy="12" r="9" stroke-dasharray="2 3" />
-            <path stroke-linecap="round" stroke-linejoin="round"
-              d="M16.5 7.5A6 6 0 0 0 7.5 16.5M7.5 7.5a6 6 0 0 1 9 9" opacity="0.65" />
+          <svg class="memo-lock-svg w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 32 32" fill="none">
+            <defs>
+              <linearGradient id="memoLockBodyGrad404" x1="6" y1="13" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0066FF" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.38" />
+              </linearGradient>
+              <linearGradient id="memoLockStrokeGrad404" x1="6" y1="4" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0066FF" />
+                <stop offset="100%" stop-color="#38BDF8" />
+              </linearGradient>
+            </defs>
+            <!-- Subtle outer vault dial arc -->
+            <circle cx="16" cy="16" r="14" stroke="url(#memoLockStrokeGrad404)" stroke-width="0.9"
+              stroke-dasharray="16 6 3 6" stroke-linecap="round" opacity="0.4" class="memo-lock-dial" />
+            <!-- Shackle (lifts slightly on hover) -->
+            <path class="memo-lock-shackle" d="M11.5 14V10.5a4.5 4.5 0 0 1 9 0V14"
+              stroke="url(#memoLockStrokeGrad404)" stroke-width="2.1" stroke-linecap="round" />
+            <!-- Lock Vault Body -->
+            <rect x="8.5" y="13.5" width="15" height="12" rx="3.5" fill="url(#memoLockBodyGrad404)"
+              stroke="url(#memoLockStrokeGrad404)" stroke-width="1.9" />
+            <!-- Glowing Keyhole -->
+            <circle cx="16" cy="18.5" r="1.7" fill="currentColor" class="memo-lock-keyhole" />
+            <path d="M16 20v2.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              class="memo-lock-keyhole" />
           </svg>
         </div>
       </div>
     </button>
 
-    <!-- Interactive Pill Tooltip / Label -->
-    <a href="https://capi-memo.vercel.app/" id="memo-portal-label"
-      class="memo-bubble-label hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full backdrop-blur-md shadow-md border transition-all duration-300 cursor-pointer group"
-      aria-label="Open CAPI Memo">
-      <span class="text-xs font-semibold tracking-wide text-slate-800 dark:text-white">CAPI Memo</span>
+    <!-- Coming Soon Label Pill -->
+    <div id="memo-portal-label"
+      class="memo-bubble-label inline-flex flex-col items-end px-3.5 py-1.5 rounded-2xl backdrop-blur-md shadow-md border transition-all duration-300 cursor-pointer select-none"
+      role="button" tabindex="0" aria-label="CAPI Memo Coming Soon">
+      <span class="text-[11px] font-bold tracking-wide text-slate-800 dark:text-white leading-tight">CAPI Memo</span>
       <span
-        class="text-[11px] font-semibold text-[#0066FF] dark:text-cyan-400 flex items-center gap-1 group-hover:-translate-x-0.5 transition-transform">
-        Open ➔
+        class="text-[9px] font-semibold tracking-wider uppercase text-[#0066FF] dark:text-cyan-400 leading-tight mt-0.5">
+        Coming Soon
       </span>
-    </a>
+    </div>
   </div>
 
   <!-- ==========================================================================
