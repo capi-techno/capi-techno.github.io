@@ -28,6 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSurveyCards();
   initScrollReveal();
   initRouteErrorHandler();
+  initMemoTimePortal();
 });
 
 /* ==========================================================================
@@ -1086,6 +1087,62 @@ function initRouteErrorHandler() {
   setTimeout(validateCurrentRoute, 1200);
 }
 
+/* ==========================================================================
+   15. CAPI MEMO PORTAL BUBBLE & GRAYSCALE-TO-COLOR LOADING INTRO
+   ========================================================================== */
+function initMemoTimePortal() {
+  const bubbleBtn = document.getElementById('memo-portal-btn');
+  const labelBtn = document.getElementById('memo-portal-label');
+  const overlay = document.getElementById('time-warp-overlay');
+  const colorFillImg = document.getElementById('memo-color-fill-img');
+  const loadBar = document.getElementById('memo-load-bar');
+  const loadPct = document.getElementById('memo-load-pct');
 
+  if (!bubbleBtn || !overlay) return;
 
+  const targetUrl = 'https://capi-memo.vercel.app/';
+  let isTransitioning = false;
 
+  function startMemoIntro(e) {
+    if (e) e.preventDefault();
+    if (isTransitioning) return;
+    isTransitioning = true;
+
+    document.body.style.overflow = 'hidden';
+    overlay.classList.add('active');
+    overlay.setAttribute('aria-hidden', 'false');
+
+    const startTime = performance.now();
+    const duration = 2200; // Smooth 2.2s color-up loading intro
+
+    function updateProgress(now) {
+      const elapsed = now - startTime;
+      const raw = Math.min(1, elapsed / 2000);
+      const progress = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
+      const pct = Math.round(progress * 100);
+
+      // Color up the CAPI squad intro GIF from gray (bottom 0%) to full color (100%)
+      if (colorFillImg) {
+        const topInset = Math.max(0, 100 - progress * 100);
+        colorFillImg.style.clipPath = `inset(${topInset.toFixed(1)}% 0 0 0)`;
+      }
+      if (loadBar) loadBar.style.width = `${pct}%`;
+      if (loadPct) loadPct.textContent = `${pct}%`;
+
+      if (elapsed < duration) {
+        requestAnimationFrame(updateProgress);
+      } else {
+        window.location.href = targetUrl;
+      }
+    }
+
+    requestAnimationFrame(updateProgress);
+
+    setTimeout(() => {
+      window.location.href = targetUrl;
+    }, duration + 250);
+  }
+
+  bubbleBtn.addEventListener('click', startMemoIntro);
+  if (labelBtn) labelBtn.addEventListener('click', startMemoIntro);
+}

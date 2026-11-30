@@ -1569,3 +1569,164 @@ html:not(.dark) .seller-paw .paw-claw {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   CREATIVE FLOATING BUBBLE: CAPI MEMO TIME PORTAL
+   ========================================================================== */
+.memo-bubble-wrapper {
+  animation: memoBubbleFloat 4.2s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes memoBubbleFloat {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.5deg);
+  }
+  100% {
+    transform: translateY(2px) rotate(-1.5deg);
+  }
+}
+
+.memo-bubble-btn {
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.memo-bubble-btn:hover {
+  transform: scale(1.12);
+}
+
+.memo-bubble-btn:active {
+  transform: scale(0.94);
+}
+
+/* Outer Aura */
+.memo-bubble-aura {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 102, 255, 0.35) 0%, rgba(56, 189, 248, 0.15) 50%, transparent 75%);
+  filter: blur(10px);
+  animation: splashPulse 2.4s ease-in-out infinite alternate;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+html.dark .memo-bubble-aura {
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.45) 0%, rgba(99, 102, 241, 0.25) 50%, transparent 75%);
+  filter: blur(12px);
+}
+
+.memo-bubble-btn:hover .memo-bubble-aura {
+  inset: -10px;
+  filter: blur(15px);
+  opacity: 1;
+}
+
+/* Glass Sphere Body - Light Theme */
+.memo-bubble-sphere {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 249, 255, 0.92) 45%, rgba(219, 234, 254, 0.82) 100%);
+  border: 1.5px solid rgba(0, 102, 255, 0.3);
+  box-shadow: 
+    0 10px 25px -4px rgba(0, 102, 255, 0.2),
+    0 4px 12px rgba(15, 23, 42, 0.06),
+    inset 0 2px 4px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 6px rgba(0, 102, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.35s ease;
+}
+
+/* Glass Sphere Body - Dark Theme */
+html.dark .memo-bubble-sphere {
+  background: linear-gradient(135deg, #111827 0%, #0f172a 45%, #0369a1 100%);
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 
+    0 12px 30px -4px rgba(0, 0, 0, 0.8),
+    0 0 20px rgba(56, 189, 248, 0.3),
+    inset 0 2px 4px rgba(255, 255, 255, 0.25),
+    inset 0 -3px 8px rgba(6, 182, 212, 0.25);
+}
+
+/* Specular Curved Highlight */
+.memo-bubble-highlight {
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  right: 6px;
+  height: 40%;
+  border-radius: 50% / 60% 60% 40% 40%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+html.dark .memo-bubble-highlight {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+/* Internal Liquid Core */
+.memo-bubble-core {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(0, 102, 255, 0.2), rgba(56, 189, 248, 0.08) 60%, transparent 80%);
+  animation: corePulse 3.5s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+html.dark .memo-bubble-core {
+  background: radial-gradient(circle at 35% 35%, rgba(56, 189, 248, 0.35), rgba(99, 102, 241, 0.2) 60%, transparent 80%);
+}
+
+@keyframes corePulse {
+  0% { transform: scale(0.88); opacity: 0.6; }
+  100% { transform: scale(1.12); opacity: 1; }
+}
+
+/* Icon Color Adaptation */
+.memo-bubble-icon {
+  color: #0066FF;
+  filter: drop-shadow(0 1px 2px rgba(0, 102, 255, 0.25));
+}
+
+html.dark .memo-bubble-icon {
+  color: #38BDF8;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.7));
+}
+
+/* Label Pill Styling */
+.memo-bubble-label {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(226, 232, 240, 0.9);
+  box-shadow: 0 4px 14px -1px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(0, 102, 255, 0.06);
+}
+
+html.dark .memo-bubble-label {
+  background: rgba(18, 24, 36, 0.94);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6), 0 0 10px rgba(56, 189, 248, 0.12);
+}
+
+.memo-bubble-label:hover {
+  transform: translateX(-3px);
+  border-color: #0066FF;
+}
+
+html.dark .memo-bubble-label:hover {
+  border-color: #38BDF8;
+}
+
+/* ==========================================================================
+   FULLSCREEN REALISTIC TIME TRAVEL TRANSITION
+   ========================================================================== */
+.time-warp-overlay {
+  background: transparent;
+}
+
+.time-warp-overlay.active {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}

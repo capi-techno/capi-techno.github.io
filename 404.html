@@ -266,38 +266,86 @@
     </div>
   </footer>
 
-  <!-- Inline Script for Theme & Navigation -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // Theme Toggle Logic
-      const navToggle = document.getElementById('nav-theme-toggle');
-      function applyTheme(theme) {
-        if (theme === 'dark') {
-          document.documentElement.classList.add('dark');
-          try { localStorage.setItem('capi-theme', 'dark'); } catch (e) { }
-        } else {
-          document.documentElement.classList.remove('dark');
-          try { localStorage.setItem('capi-theme', 'light'); } catch (e) { }
-        }
-      }
+  <!-- ==========================================================================
+       CREATIVE FLOATING BUBBLE: CAPI MEMO TIME PORTAL
+       ========================================================================== -->
+  <div id="memo-portal-bubble"
+    class="memo-bubble-wrapper fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-[900] flex flex-row-reverse items-center gap-3 select-none">
+    <!-- Liquid Glassmorphic Orb -->
+    <button id="memo-portal-btn" type="button" aria-label="Open CAPI Memo Time Portal"
+      class="memo-bubble-btn relative w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center cursor-pointer group focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/50">
 
-      if (navToggle) {
-        navToggle.addEventListener('click', () => {
-          const isDark = document.documentElement.classList.contains('dark');
-          applyTheme(isDark ? 'light' : 'dark');
-        });
-      }
+      <!-- Ambient Pulsing Glow Aura -->
+      <div class="memo-bubble-aura"></div>
 
-      // Mobile Menu Toggle
-      const mobileBtn = document.getElementById('mobile-menu-btn');
-      const mobileNav = document.getElementById('mobile-nav');
-      if (mobileBtn && mobileNav) {
-        mobileBtn.addEventListener('click', () => {
-          mobileNav.classList.toggle('hidden');
-        });
-      }
-    });
-  </script>
+      <!-- Glass Sphere Vessel -->
+      <div
+        class="memo-bubble-sphere relative z-10 w-full h-full rounded-full flex items-center justify-center overflow-hidden">
+        <!-- Specular Highlight -->
+        <div class="memo-bubble-highlight"></div>
+
+        <!-- Internal Liquid Chrono Core -->
+        <div class="memo-bubble-core"></div>
+
+        <!-- Chrono Vortex Time Portal Icon -->
+        <div class="memo-bubble-icon relative z-20 flex items-center justify-center">
+          <svg class="w-6 h-6 sm:w-7 sm:h-7 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-45"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3" />
+            <circle cx="12" cy="12" r="9" stroke-dasharray="2 3" />
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M16.5 7.5A6 6 0 0 0 7.5 16.5M7.5 7.5a6 6 0 0 1 9 9" opacity="0.65" />
+          </svg>
+        </div>
+      </div>
+    </button>
+
+    <!-- Interactive Pill Tooltip / Label -->
+    <a href="https://capi-memo.vercel.app/" id="memo-portal-label"
+      class="memo-bubble-label hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full backdrop-blur-md shadow-md border transition-all duration-300 cursor-pointer group"
+      aria-label="Open CAPI Memo">
+      <span class="text-xs font-semibold tracking-wide text-slate-800 dark:text-white">CAPI Memo</span>
+      <span
+        class="text-[11px] font-semibold text-[#0066FF] dark:text-cyan-400 flex items-center gap-1 group-hover:-translate-x-0.5 transition-transform">
+        Open ➔
+      </span>
+    </a>
+  </div>
+
+  <!-- ==========================================================================
+       CAPI MEMO LOADING INTRO (Grayscale-to-Color Mascot Fill)
+       ========================================================================== -->
+  <div id="time-warp-overlay"
+    class="time-warp-overlay fixed inset-0 z-[99999] opacity-0 pointer-events-none transition-opacity duration-300 flex flex-col items-center justify-center bg-[#FAFAFA] dark:bg-[#0A0D14]"
+    aria-hidden="true">
+    <div class="relative w-56 h-44 sm:w-72 sm:h-52 flex items-center justify-center mb-5">
+      <!-- Ambient soft glow -->
+      <div class="splash-aura opacity-75"></div>
+
+      <!-- Grayscale base squad intro -->
+      <img src="assests/capi_squad_intro.gif" alt="CAPI Squad Intro"
+        class="relative z-10 w-full h-full object-contain select-none pointer-events-none grayscale opacity-35" />
+
+      <!-- Full-color squad intro filling up from bottom to top -->
+      <img id="memo-color-fill-img" src="assests/capi_squad_intro.gif" alt="" aria-hidden="true"
+        class="absolute inset-0 z-20 w-full h-full object-contain select-none pointer-events-none drop-shadow-[0_12px_24px_rgba(0,102,255,0.22)]"
+        style="clip-path: inset(100% 0 0 0);" />
+    </div>
+
+    <!-- Minimal loading bar & label -->
+    <div class="w-48 sm:w-56 flex flex-col items-center gap-2">
+      <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+        <div id="memo-load-bar"
+          class="h-full w-0 rounded-full bg-gradient-to-r from-[#0066FF] to-[#38BDF8] transition-all duration-75"></div>
+      </div>
+      <span class="text-[11px] font-mono font-semibold tracking-widest uppercase text-slate-500 dark:text-slate-400">
+        Loading CAPI Memo <span id="memo-load-pct" class="text-[#0066FF] dark:text-sky-400 font-bold ml-1">0%</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
 </body>
 
 </html>
